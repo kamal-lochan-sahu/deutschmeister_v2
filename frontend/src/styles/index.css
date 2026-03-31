@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { font-family: 'Nunito', sans-serif; background: #1a1a2e; color: #fff; }
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a3a5c; border-radius: 99px; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply w-full py-4 bg-primary text-white font-display font-extrabold text-lg rounded-2xl
+    shadow-[0_4px_0_#2d8000] active:translate-y-1 active:shadow-none transition-all cursor-pointer
+    hover:bg-green-400 border-none;
+  }
+  .btn-blue {
+    @apply w-full py-4 bg-blue text-white font-display font-extrabold text-lg rounded-2xl
+    shadow-[0_4px_0_#0a96dc] active:translate-y-1 active:shadow-none transition-all cursor-pointer
+    border-none;
+  }
+  .card {
+    @apply bg-card border-2 border-border rounded-2xl p-4;
+  }
+  .pill-btn {
+    @apply px-4 py-2 bg-card border-2 border-border rounded-full text-sm font-bold
+    cursor-pointer transition-all hover:border-blue hover:text-blue;
+  }
+  .input-field {
+    @apply w-full bg-surface border-2 border-border rounded-xl px-4 py-3
+    text-white font-body text-sm outline-none focus:border-blue transition-colors;
+  }
+  .tab-btn {
+    @apply flex-none px-4 py-3 bg-transparent border-none text-sm font-bold
+    text-gray-400 border-b-2 border-transparent cursor-pointer transition-all
+    whitespace-nowrap;
+  }
+  .tab-btn.active { @apply text-blue border-blue; }
+  .section-title {
+    @apply text-xs font-extrabold text-gray-400 uppercase tracking-widest my-4;
+  }
+}
+
+/* Animations */
+@keyframes ringExpand {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes talkBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+@keyframes typingDot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-8px); }
+}
+@keyframes xpPop {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+  30% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+  70% { opacity: 1; transform: translateX(-50%) scale(1) translateY(-10px); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-30px); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.ring-anim { animation: ringExpand 2.4s infinite; }
+.ring-anim-2 { animation: ringExpand 2.4s 0.8s infinite; }
+.ring-anim-3 { animation: ringExpand 2.4s 1.6s infinite; }
+.talk-anim { animation: talkBounce 0.4s infinite alternate; }
+.typing-dot { animation: typingDot 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+.xp-pop { animation: xpPop 1.5s ease forwards; }
+.toast-in { animation: toastIn 0.3s ease; }
+
+/* Max width for mobile-first */
+#root { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
